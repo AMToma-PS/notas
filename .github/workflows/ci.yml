@@ -1,0 +1,26 @@
+name: Notas
+on:
+  push
+
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: Preparar java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: compilar
+        run: javac Main.java Notas.java NotasTest.java
+
+      - name: ejecutar test
+        run: java -ea NotasTest
+
+      - name: ejecutar
+        run: java Main
