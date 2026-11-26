@@ -31,7 +31,7 @@ jobs:
         run: jar cfe app.jar Main -C out .
 
       - name: Guardar el JAR como artefacto
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: app
           path: app.jar
