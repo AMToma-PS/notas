@@ -1,26 +1,37 @@
-name: Notas
+name: CI Java
+
 on:
-  push
+  push:
+    branches: [ main ]
+  pull_request:
 
 jobs:
-  ejecutar:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Descargar el repositorio
-        uses: actions/checkout@v5
+      - name: Descargar el código
+        uses: actions/checkout@v4
 
-      - name: Preparar java
-        uses: actions/setup-java@v5
+      - name: Instalar Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '17'
 
-      - name: compilar
-        run: javac Main.java Notas.java NotasTest.java
+      - name: Compilar
+        run: javac -d out *.java
 
-      - name: ejecutar test
-        run: java -ea NotasTest
+      - name: Ejecutar los tests
+        run: java -ea -cp out NotasTest
 
-      - name: ejecutar
-        run: java Main
+      - name: Ejecutar el programa
+        run: java -cp out Main
+
+      - name: Crear el JAR
+        run: jar cfe app.jar Main -C out .
+
+      - name: Guardar el JAR como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: app.jar
